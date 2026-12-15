@@ -72,9 +72,14 @@ var state = { view: "rules", all: false };
 
 function notVerified(v){ return !!v && (v.status === "differs" || v.status === "unverified"); }
 function initials(name){ return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w[0]; }).join("").toUpperCase(); }
+// A firm whose logo is already a round plate of its own (Bulenox's navy disc,
+// Lucid's glass orb) is drawn without the stone, in both chat themes (founder,
+// 2026-11-30): a disc inside the dark square read as a plate on a plate.
+var OWN_PLATE = { "bulenox": 1, "lucid-trading": 1 };
 function stone(firm, small){
   var src = firm && LOGOS[firm.slug];
-  return h("span", { class: "stone" + (small ? " sm" : ""), title: firm ? firm.name : null }, [src ? h("img", { src: src, alt: firm.name + " logo" }) : (firm ? initials(firm.name) : "?")]);
+  var bare = !!(src && OWN_PLATE[firm.slug]);
+  return h("span", { class: "stone" + (small ? " sm" : "") + (bare ? " bare" : ""), title: firm ? firm.name : null }, [src ? h("img", { src: src, alt: firm.name + " logo" }) : (firm ? initials(firm.name) : "?")]);
 }
 
 /** A value as the card says it: amber with NOT VERIFIED when the data says so, a quiet tag when the firm does not state it. */

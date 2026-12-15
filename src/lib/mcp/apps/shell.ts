@@ -115,6 +115,8 @@ a{color:inherit;text-decoration:none}
 .stone img{width:22px;height:22px;object-fit:contain;display:block}
 .stone.sm{width:22px;height:22px;border-radius:6px}
 .stone.sm img{width:16px;height:16px}
+.stone.bare{background:none;border:0;box-shadow:none;border-radius:0}
+.stone.bare img{width:100%;height:100%}
 .flag{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:600;letter-spacing:.04em;line-height:1.3;color:var(--t4)}
 .flag.warn{color:var(--warn-ink)}
 .skel{padding:16px}

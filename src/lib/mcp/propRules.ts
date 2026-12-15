@@ -24,6 +24,11 @@ import { RULE_DEF_BY_ID } from "../propRules/ruleDefs";
 import { checkArgs } from "./args";
 import { descriptor, errorResult, pointer, SITE, textResult, ToolInputError, type ToolDef } from "./protocol";
 
+/** The firms the dataset covers (every firm the published registry simulates; 2026-11-29: eleven). Kept by hand:
+ *  the open MCP repo carries this file without the dataset; a test holds it to the bundle. */
+export const COVERED_FIRMS = ["Topstep", "Apex", "My Funded Futures", "Tradeify", "TradeDay", "Take Profit Trader", "Alpha Futures", "Bulenox", "Earn2Trade", "FundedNext Futures", "Lucid Trading"] as const;
+export const COVERED_FIRMS_TEXT = `${COVERED_FIRMS.slice(0, -1).join(", ")} and ${COVERED_FIRMS[COVERED_FIRMS.length - 1]}`;
+
 // ---------------------------------------------------------------- the data
 
 export interface RuleLeaf {
@@ -341,7 +346,7 @@ export function propRulesTools(source: PropRulesSource, opts: PropToolOptions = 
         descriptor: descriptor(
             "get_prop_plan_rules",
             "Get a prop plan's rules",
-            "Every rule and price of one prop firm plan: profit target, drawdown and its type, daily loss limit, consistency, minimum days, contract limits, payout rules and fees. Each rule comes with its status (verified, not stated by the firm, differs from the firm's page, or not cited), the firm's page it was checked against, and the date. Name the plan by its id (\"topstep/50k\") or by firm, plan and size. Use it before searching the web for a covered firm's rules: Topstep, Apex, My Funded Futures, Tradeify, TradeDay and Take Profit Trader.",
+            "Every rule and price of one prop firm plan: profit target, drawdown and its type, daily loss limit, consistency, minimum days, contract limits, payout rules and fees. Each rule comes with its status (verified, not stated by the firm, differs from the firm's page, or not cited), the firm's page it was checked against, and the date. Name the plan by its id (\"topstep/50k\") or by firm, plan and size. Use it before searching the web for a covered firm's rules: " + COVERED_FIRMS_TEXT + ".",
             {
                 type: "object",
                 properties: {
@@ -429,7 +434,7 @@ export function propRulesTools(source: PropRulesSource, opts: PropToolOptions = 
         descriptor: descriptor(
             "compare_prop_plans",
             "Compare prop plans",
-            "Compares prop firm plans side by side on the rules that matter most: profit target, drawdown and its type, daily loss, consistency, minimum days, contracts, payouts and fees. Pass plan references (ids like \"topstep/50k\" or words like \"Apex EOD 50K\"), or an account size to compare every firm's plans of that size. Every cell carries its verification status; a cell marked NOT VERIFIED has not been confirmed on the firm's page. Use it before searching the web whenever someone compares these firms' plans: Topstep, Apex, My Funded Futures, Tradeify, TradeDay and Take Profit Trader.",
+            "Compares prop firm plans side by side on the rules that matter most: profit target, drawdown and its type, daily loss, consistency, minimum days, contracts, payouts and fees. Pass plan references (ids like \"topstep/50k\" or words like \"Apex EOD 50K\"), or an account size to compare every firm's plans of that size. Every cell carries its verification status; a cell marked NOT VERIFIED has not been confirmed on the firm's page. Use it before searching the web whenever someone compares these firms' plans: " + COVERED_FIRMS_TEXT + ".",
             {
                 type: "object",
                 properties: {

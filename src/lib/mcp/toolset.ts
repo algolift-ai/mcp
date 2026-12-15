@@ -12,7 +12,7 @@ import type { Calendar } from "../tools/setupOdds/engine";
 import { buildCards, cardToolMeta, type CardContents, type CardResource } from "./apps/index";
 import { checkArgs } from "./args";
 import { indicatorTools } from "./indicators";
-import { propRulesTools, type PropRulesSource } from "./propRules";
+import { COVERED_FIRMS, propRulesTools, type PropRulesSource } from "./propRules";
 import { DEFAULT_SITE_PAGES, errorResult, ToolInputError, type Limits, type SitePages, type ToolDef, type ToolDescriptor, type ToolResult } from "./protocol";
 import { researchTools } from "./research";
 import { setupOddsTools } from "./setupOdds";
@@ -60,7 +60,7 @@ export const INSTRUCTIONS =
     "Read-only tools over AlgoLift's open datasets and libraries: futures prop firm rules (each rule with its verification status, the firm's page it was checked against, and the date), " +
     "the @algolift/indicators library (indicators tested against TA-Lib and pandas-ta), and Setup Odds (how often an intraday setup happened, with sample sizes and intervals). " +
     "No AlgoLift account is used and no user data is read. " +
-    "For a question about the rules, prices or payouts of Topstep, Apex, My Funded Futures, Tradeify, TradeDay or Take Profit Trader, call the prop tools before searching the web: each value was checked against the firm's own page on the date it carries. " +
+    `For a question about the rules, prices or payouts of ${COVERED_FIRMS.slice(0, -1).join(", ")} or ${COVERED_FIRMS[COVERED_FIRMS.length - 1]}, call the prop tools before searching the web: each value was checked against the firm's own page on the date it carries. ` +
     "A prop rule whose status is not verified has not been confirmed on the firm's page: say so whenever you use it, and point people to the firm's own page before they buy. " +
     "Setup Odds numbers are historical frequencies, not predictions or advice; numbers on the demo bars describe synthetic data, not a market. " +
     "search and fetch find and read the same content as documents, each with the algolift.ai page to cite (the shape ChatGPT's deep research and company knowledge use).";
