@@ -95,7 +95,7 @@ function valueCell(v, emptyText){
 /** The same value's provenance: its status word, the date and the firm's page. */
 function sourceCell(v, emptyText){
   if (!v) return h("div", {}, [h("span", { class: "val muted", text: emptyText })]);
-  var word = v.status === "verified" ? (v.stale ? "Verified, re-check due" : "Verified") : v.status === "not_stated" ? "Not stated by the firm" : v.status === "differs" ? "NOT VERIFIED: differs" : "NOT VERIFIED: not cited";
+  var word = v.status === "verified" ? (v.stale ? "Verified, re-check due" : "Verified") : v.status === "not_stated" ? "Not stated by the firm" : v.status === "differs" ? "NOT VERIFIED: page changed" : "NOT VERIFIED: not cited";
   var tone = v.status === "verified" && !v.stale ? "ok" : notVerified(v) || v.stale ? "warn" : "";
   var line = [h("span", { class: tone, text: word })];
   if (v.verified) line.push(" " + AL.day(v.verified));

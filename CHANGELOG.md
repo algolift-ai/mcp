@@ -2,6 +2,17 @@
 
 Every release is dated. A release that carries a new prop firm rules dataset names the dataset's version and the dates its rules were checked.
 
+## 0.1.2 (2027-01-01)
+
+- The prop firm rules dataset 0.1.0, now built from the published registry version 7 (2026-12-31): 113 plans from 11 firms, up from 51 plans from 6. New firms: Alpha Futures, Bulenox, Earn2Trade, FundedNext Futures and Lucid Trading. Of 4,762 rules and prices, 4,572 are verified, 110 are not stated by the firm and 80 are under review because the firm's page has changed since it was checked. Checked 2026-10-16 to 2026-12-31.
+- Changed rules on plans 0.1.1 already had:
+  - Tradeify Growth: a 40% consistency rule (35% before), at most 5 payouts, and no minimum profit, trading days or winning days before a payout. On 50K, 100K and 150K the payout cap is one amount instead of a rising one ($1,500, $2,000 and $2,500).
+  - Tradeify Lightning 100K: a $3,500 drawdown (from $4,000) and a $2,250 daily loss limit (from $2,500).
+  - My Funded Futures Pro: the drawdown stops $100 above the starting balance (at the starting balance before). Rapid 50K: 4 contracts when funded (5 before).
+  - Topstep: any profit is enough for a payout (at least $125 before).
+  - Evaluation, renewal and reset fees updated on many plans.
+- A rule whose firm page has changed now reads "the firm's page has changed since this was checked; under review", not "now says something else": a changed page does not always mean a changed rule.
+
 ## 0.1.1 (2026-10-21)
 
 - The prop firm rules dataset 0.1.0, now built from the published registry version 2 (2026-10-21). Changed rules, each checked against the firm's page on 2026-10-21:

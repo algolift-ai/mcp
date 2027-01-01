@@ -13,7 +13,7 @@
 //
 // ⭐ Every rule returned carries its `status`, `source_url` and `verified` date
 // exactly as the data holds them, and the text says plainly when a rule is
-// not verified ("differs": the firm's page now says something else; "not
+// not verified ("differs": the firm's page has changed since the check; "not
 // cited", the data's `unverified`: never checked against the firm's page).
 // Nothing that is not verified ever reads as verified.
 //
@@ -101,7 +101,7 @@ function leavesOf(p: PlanFile): Array<[string, Group, RuleLeaf]> {
 export const STATUS_TAG: Record<RuleStatus, string> = {
     verified: "verified",
     not_stated: "not stated by the firm (AlgoLift's assumption)",
-    differs: "NOT VERIFIED: the firm's page now says something else",
+    differs: "NOT VERIFIED: the firm's page has changed since this was checked; under review",
     unverified: "NOT VERIFIED: not cited, never checked against the firm's page",
 };
 
@@ -109,14 +109,14 @@ export const STATUS_TAG: Record<RuleStatus, string> = {
 const CELL_TAG: Record<RuleStatus, string> = {
     verified: "",
     not_stated: " (not stated by firm)",
-    differs: " (NOT VERIFIED: differs)",
+    differs: " (NOT VERIFIED: page changed)",
     unverified: " (NOT VERIFIED: not cited)",
 };
 
 export const STATUS_LEGEND =
     "Statuses: verified = checked against the firm's page on the date shown. " +
     "not stated = the firm's pages do not state this rule, so the value is the assumption AlgoLift simulates. " +
-    "differs = NOT VERIFIED: the firm's page now says something else; the value is what AlgoLift simulates today and is being updated. " +
+    "differs = NOT VERIFIED: the firm's page has changed since this was checked, so the rule may have changed too; the value is what AlgoLift simulates today and is under review. " +
     "not cited = NOT VERIFIED: never checked against the firm's page.";
 
 export type StatusCounts = Record<RuleStatus, number>;

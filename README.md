@@ -72,7 +72,7 @@ Any client that runs a local MCP server over stdio takes the same command: `npx 
 
 On Windows, if your client cannot find `npx`, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "@algolift/mcp"]`.
 
-To pin a version, name it: `@algolift/mcp@0.1.0`.
+To pin a version, name it: `@algolift/mcp@0.1.2`.
 
 ### ChatGPT
 
@@ -172,7 +172,7 @@ Every rule carries one of four statuses, exactly as the [prop firm rules dataset
 |---|---|---|
 | `verified` | `[verified 2026-10-16]` | Checked against the firm's page (linked) on that date. |
 | `not_stated` | `not stated by the firm` | The firm's pages do not state this rule, so the value is the assumption AlgoLift's simulator uses. |
-| `differs` | `NOT VERIFIED: the firm's page now says something else` | The firm changed it; the value is what AlgoLift simulates today, and it is being updated. |
+| `differs` | `NOT VERIFIED: the firm's page has changed since this was checked; under review` | The rule may have changed too. The value is what AlgoLift simulates today, until a person has read the page again. |
 | `unverified` | `NOT VERIFIED: not cited` | Never checked against the firm's page. |
 
 A verified rule older than the dataset's re-check window (45 days) is flagged as a stale check. Every answer names the dataset it comes from and the dates its rules were checked; a newer dataset ships as a new release of this package. Firms change rules and prices often: read the firm's own page before you buy an evaluation.

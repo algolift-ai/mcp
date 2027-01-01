@@ -80,7 +80,7 @@ test("get_prop_plan_rules returns every rule's status, source and date exactly a
 
 test("every prop rule that is not verified is labelled so in the text, on every plan", () => {
     const LABEL: Record<string, string> = {
-        differs: "NOT VERIFIED: the firm's page now says something else",
+        differs: "NOT VERIFIED: the firm's page has changed since this was checked; under review",
         unverified: "NOT VERIFIED: not cited",
         not_stated: "not stated by the firm",
     };
@@ -110,11 +110,11 @@ test("a hand-built plan: each status reads as itself, and a stale check says so"
     const t = text(coreOn(bundle).call("get_prop_plan_rules", { plan_id: "topstep/50k" }));
     const line = (label: string) => t.split("\n").find((l) => l.startsWith(`- ${label}:`))!;
     assert.match(line("Profit target"), /\[verified 2026-10-10\] source: https:\/\/example\.com\/target/);
-    assert.match(line("Consistency"), /\[NOT VERIFIED: the firm's page now says something else\]/);
+    assert.match(line("Consistency"), /\[NOT VERIFIED: the firm's page has changed since this was checked; under review\]/);
     assert.match(line("Trading day starts"), /\[NOT VERIFIED: not cited, never checked against the firm's page\] no source/);
     assert.match(line("Minimum trading days"), /not stated by the firm/);
 
-    assert.match(text(coreOn(bundle).call("compare_prop_plans", { plans: ["topstep/50k"] })), /\d+% \(NOT VERIFIED: differs\)/);
+    assert.match(text(coreOn(bundle).call("compare_prop_plans", { plans: ["topstep/50k"] })), /\d+% \(NOT VERIFIED: page changed\)/);
     assert.match(text(coreOn(bundle, "2027-02-01").call("get_prop_plan_rules", { plan_id: "topstep/50k" })), /older than the 45-day re-check window/);
 });
 
